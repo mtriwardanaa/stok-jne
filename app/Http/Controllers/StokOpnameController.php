@@ -18,8 +18,8 @@ class StokOpnameController extends Controller
         $search = $request->get('search', '');
 
         $barangs = DB::table('stok_barang')
-            ->when($search, fn($q) => $q->where('nama_barang', 'like', "%{$search}%")
-                ->orWhere('kode_barang', 'like', "%{$search}%"))
+            ->when($search, fn($q) => $q->whereLike('nama_barang', "%{$search}%")
+                ->orWhereLike('kode_barang', "%{$search}%"))
             ->orderBy('nama_barang')
             ->get();
 

@@ -21,8 +21,8 @@ class KetersediaanController extends Controller
         $barangs = Barang::with('satuan')
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($query) use ($search) {
-                    $query->where('kode_barang', 'like', "%{$search}%")
-                          ->orWhere('nama_barang', 'like', "%{$search}%");
+                    $query->whereLike('kode_barang', "%{$search}%")
+                          ->orWhereLike('nama_barang', "%{$search}%");
                 });
             })
             ->orderBy('nama_barang')

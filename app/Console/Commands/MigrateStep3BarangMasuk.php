@@ -51,11 +51,11 @@ class MigrateStep3BarangMasuk extends Command
         // Truncate if requested
         if ($truncate) {
             $this->warn('Truncating target tables...');
-            DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+            \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
             DB::table('stok_barang_harga')->truncate();
             DB::table('stok_barang_masuk_detail')->truncate();
             DB::table('stok_barang_masuk')->truncate();
-            DB::statement('SET FOREIGN_KEY_CHECKS = 1');
+            \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
             $this->info('Tables truncated');
         }
 

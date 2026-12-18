@@ -25,8 +25,8 @@ class OrderController extends Controller
         $orders = Order::with(['createdUser.department', 'createdUser.group', 'approvedUser', 'rejectedUser', 'details.barang'])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($query) use ($search) {
-                    $query->where('no_order', 'like', "%{$search}%")
-                          ->orWhere('nama_user_request', 'like', "%{$search}%");
+                    $query->whereLike('no_order', "%{$search}%")
+                          ->orWhereLike('nama_user_request', "%{$search}%");
                 });
             })
             ->when($status, fn($q) => $q->where('status', $status))

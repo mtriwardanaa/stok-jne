@@ -45,13 +45,13 @@ class MigrateStep2Master extends Command
         // Truncate if requested
         if ($truncate) {
             $this->warn('Truncating target tables...');
-            DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+            \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
             DB::table('stok_barang_ketersediaan')->truncate();
             DB::table('stok_barang_harga')->truncate();
             DB::table('stok_barang')->truncate();
             DB::table('stok_barang_satuan')->truncate();
             DB::table('stok_supplier')->truncate();
-            DB::statement('SET FOREIGN_KEY_CHECKS = 1');
+            \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
             $this->info('Tables truncated');
         }
 

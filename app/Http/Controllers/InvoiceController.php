@@ -21,7 +21,7 @@ class InvoiceController extends Controller
             ->latest('tanggal_invoice');
 
         if ($request->filled('search')) {
-            $query->where('no_invoice', 'like', '%' . $request->search . '%');
+            $query->whereLike('no_invoice', '%' . $request->search . '%');
         }
 
         if ($request->filled('status')) {

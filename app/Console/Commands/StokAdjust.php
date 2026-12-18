@@ -97,7 +97,7 @@ class StokAdjust extends Command
                 DB::raw('COALESCE(k.total_keluar, 0) as total_keluar'),
                 DB::raw('COALESCE(m.total_masuk, 0) - COALESCE(k.total_keluar, 0) as saldo')
             )
-            ->havingRaw('saldo < 0')
+            ->whereRaw('COALESCE(m.total_masuk, 0) - COALESCE(k.total_keluar, 0) < 0')
             ->get();
     }
 

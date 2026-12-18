@@ -116,7 +116,7 @@ class MigrateStep1Users extends Command
             return false;
         }
 
-        DB::connection('sso_mysql')->statement('SET FOREIGN_KEY_CHECKS = 0');
+        \Illuminate\Support\Facades\Schema::connection('sso_mysql')->disableForeignKeyConstraints();
 
         $tablesToRestore = ['regions', 'partners', 'departments', 'groups', 'users'];
 
@@ -142,7 +142,7 @@ class MigrateStep1Users extends Command
             $this->info("  -> {$table}: " . count($data) . " records restored");
         }
 
-        DB::connection('sso_mysql')->statement('SET FOREIGN_KEY_CHECKS = 1');
+        \Illuminate\Support\Facades\Schema::connection('sso_mysql')->enableForeignKeyConstraints();
         $this->info('SSO data restored!');
         return true;
     }

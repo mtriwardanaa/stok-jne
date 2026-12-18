@@ -19,8 +19,8 @@ class BarangController extends Controller
         $barangs = Barang::with(['satuan', 'ketersediaan'])
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($query) use ($search) {
-                    $query->where('kode_barang', 'like', "%{$search}%")
-                          ->orWhere('nama_barang', 'like', "%{$search}%");
+                    $query->whereLike('kode_barang', "%{$search}%")
+                          ->orWhereLike('nama_barang', "%{$search}%");
                 });
             })
             ->when($filter === 'warning', fn($q) => $q->whereColumn('qty_barang', '<=', 'warning_stok')->where('qty_barang', '>', 0))

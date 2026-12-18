@@ -31,12 +31,6 @@ class Group extends Model
         'region_id',
     ];
 
-    public function __construct(array $attributes = [])
-    {
-        $this->table = config('database.connections.sso_mysql.database') . '.' . $this->table;
-        parent::__construct($attributes);
-    }
-
     public function partner()
     {
         return $this->belongsTo(Partner::class);

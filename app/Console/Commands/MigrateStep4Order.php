@@ -45,10 +45,10 @@ class MigrateStep4Order extends Command
 
         // Truncate
         $this->warn('Truncating target tables...');
-        DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
         DB::table('stok_order_detail')->truncate();
         DB::table('stok_order')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS = 1');
+        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
         $this->info('Tables truncated');
 
         // 1. Migrate stok_order

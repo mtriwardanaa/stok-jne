@@ -12,7 +12,7 @@ class SupplierController extends Controller
     {
         $search = $request->get('search', '');
 
-        $suppliers = Supplier::when($search, fn($q) => $q->where('nama_supplier', 'like', "%{$search}%"))
+        $suppliers = Supplier::when($search, fn($q) => $q->whereLike('nama_supplier', "%{$search}%"))
             ->orderBy('nama_supplier')
             ->paginate(20)
             ->withQueryString();

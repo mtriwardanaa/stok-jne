@@ -23,7 +23,7 @@ class BarangKeluarController extends Controller
         $year = $request->get('year', now()->year);
 
         $barangKeluars = BarangKeluar::with(['createdUser', 'requestUser', 'details.barang', 'order'])
-            ->when($search, fn($q) => $q->where('no_barang_keluar', 'like', "%{$search}%"))
+            ->when($search, fn($q) => $q->whereLike('no_barang_keluar', "%{$search}%"))
             ->when($month, fn($q) => $q->whereMonth('tanggal', $month))
             ->when($year, fn($q) => $q->whereYear('tanggal', $year))
             ->latest('tanggal')
